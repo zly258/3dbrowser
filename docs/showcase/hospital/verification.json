@@ -274,5 +274,61 @@
   ],
   "raw_browser_result": "Browser tab crashed at reading 46% when opening all seven original IFCs. No full-load result.",
   "test_environment": "Linux, Node 24, Chromium 158 headless, SwiftShader CPU WebGL, 1600x900 DPR1",
-  "nbim_sha256": "6ddc675c8dc75dd3d85aaedadc7ee786969ceb48d03feb5e8a2b505753750260"
+  "nbim_sha256": "6ddc675c8dc75dd3d85aaedadc7ee786969ceb48d03feb5e8a2b505753750260",
+  "nbim_full_binary_readback": {
+    "chunks": 1018,
+    "placements": 97583,
+    "products": 63182,
+    "triangles": 15334832,
+    "propertyStats": {
+      "components": 63182,
+      "rows": 315910,
+      "names": 5,
+      "strings": 300500,
+      "bytes": 6270897
+    },
+    "example": [
+      {
+        "group": "IFC",
+        "key": "Source file",
+        "path": "IFC.Source file",
+        "value": "arc_ifc4.ifc",
+        "source": "",
+        "rawKey": ""
+      },
+      {
+        "group": "IFC",
+        "key": "Express ID",
+        "path": "IFC.Express ID",
+        "value": "1228953",
+        "source": "",
+        "rawKey": ""
+      },
+      {
+        "group": "IFC",
+        "key": "GlobalId",
+        "path": "IFC.GlobalId",
+        "value": "2wV7MXoU9CUuWvtMFXEk_5",
+        "source": "",
+        "rawKey": ""
+      },
+      {
+        "group": "IFC",
+        "key": "IFC class",
+        "path": "IFC.IFC class",
+        "value": "IfcSlab",
+        "source": "",
+        "rawKey": ""
+      },
+      {
+        "group": "IFC",
+        "key": "Name",
+        "path": "IFC.Name",
+        "value": "Basic Roof:Grass Roof:792788",
+        "source": "",
+        "rawKey": ""
+      }
+    ]
+  },
+  "chinese_screenshot_observation": "CH 246/1018 in actual Chinese screenshot after zoom, source disciplines show detached components; no cross-discipline registration verification."
 }
