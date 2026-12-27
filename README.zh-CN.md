@@ -1,6 +1,6 @@
 <h1 align="center">3dbrowser</h1>
 
-<p align="center">面向十万级构件超大型模型的浏览器端 3D / BIM 查看器与 React 组件库。</p>
+<p align="center"><b>面向大型 CAD/BIM 工程的 Web 查看器与 React 组件库：八叉树分块流式加载、实例级选取、框选、剖切及按需属性索引，支持 NBIM、IFC、GLB、STEP。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
@@ -14,29 +14,33 @@
 
 项目读写自定义单文件容器 **NBIM v11**（`.nbim`），将量化几何、分块属性库与场景结构树封装在单一文件中，并按视口优先级流式加载，在全部分块到达之前即可快速呈现可交互首帧。
 
-<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="3DBrowser 实际 STEP 模型选择及剖切"></a></p>
+<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="3DBrowser 真实医院 BIM 模型流式显示"></a></p>
 
-<p align="center"><b><a href="https://zly258.github.io/3dbrowser/">立即在线体验</a> · <a href="./docs/showcase/">测试模型与实测报告</a> · <a href="./src/index.ts">React 组件接口</a></b></p>
+<p align="center"><b><a href="https://zly258.github.io/3dbrowser/">立即在线体验</a> · <a href="./docs/showcase/hospital/README.md">真实工程测试与复现</a> · <a href="./src/index.ts">React 组件接口</a></b></p>
 
-## 真实工程模型查看
+## 真实大型 BIM 工程：West Riverside Hospital
 
-使用公开的 [Mesh2STEP 工程测试装配体](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex)，在浏览器实际载入 111 实体 STEP 管廊。单击选中一个独立管段，属性面板显示名称、几何、位置、尺寸、顶点及三角面、面积和体积估计。
+七份公开 IFC4 专业模型，包含建筑、结构、暖通、给排水、电气、消防报警和喷淋。**没有人工复制模型或用阵列凑数。**
+
+| 有几何的 IFC 产品 | 原始几何实例 | 实际三角面 | NBIM 分块 |
+|---:|---:|---:|---:|
+| 63,182 | 97,583 | 15,334,832 | 1,018 |
+
+<p align="center"><a href="./docs/showcase/hospital-detail-zh.png"><img src="./docs/showcase/hospital-detail-zh.png" width="760" alt="真实医院 BIM 模型流式显示及状态栏"></a></p>
+
+223.56 MB 原始 IFC 转为 42.12 MB NBIM v11；复用源几何、保留真实放置实例和基本属性 ID。七份 IFC 直接同时导入在测试浏览器中崩溃，NBIM 流式导入成功，后续观测 504/1,018 分块驻留。软件 WebGL 上 6.238 秒观测到 25 块驻留，不等同全量加载时间，也不代表 GPU 帧率。97,583 是几何放置数，不是独立产品数。
+
+[公开原模型、许可、转换脚本和完整实测数据](./docs/showcase/hospital/README.md)。来源：Wawan Solihin，University of Auckland OpenIFC Model Repository，CC BY 3.0。
+
+## 实例选取与剖切回归
+
+使用公开的 [Mesh2STEP 工程测试装配体](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex)，在浏览器实际载入 111 实体的合成 STEP 管廊测试件（非实际厂区）。单击选中一个独立管段，属性面板显示名称、几何、位置、尺寸、顶点及三角面、面积和体积估计。
 
 <p align="center"><a href="./docs/showcase/selection-zh.png"><img src="./docs/showcase/selection-zh.png" width="760" alt="真实 STEP 管廊实例选择及属性查询"></a></p>
 
 **剖切：** 实际调整 X 轴剖切范围，显示管段和框架的切开效果；本次实测还修复了渲染器裁剪平面旧引用问题。
 
 <p align="center"><a href="./docs/showcase/clipping-zh.png"><img src="./docs/showcase/clipping-zh.png" width="760" alt="真实 STEP 管廊 X 轴剖切效果"></a></p>
-
-## 大规模装配体验证
-
-以下 3×3 阵列共 **999 个组件、131,508 个三角面**，实际浏览器显示所有分块加载完成。该模型为合成测试阵列，并非真实工程厂区。
-
-<p align="center"><a href="./docs/showcase/array-999-zh.png"><img src="./docs/showcase/array-999-zh.png" width="760" alt="999 个组件的合成装配体实际浏览效果"></a></p>
-
-以同一公开 STEP 模型粗细分并重复 100 次，形成明确标注为合成测试的 10×10 GLB 阵列，包含 **11,100 个组件实例、1,461,200 个三角面**。软件 WebGL 环境实测 9.026 秒时显示 4/8 分块，随后实际截图确认 8/8 分块加载完成。不是实际工厂模型，也不代表显卡帧率或精确完整加载时间。
-
-[下载 11,100 实例 GLB 压力样例](./docs/showcase/rack-array-coarse.zip) · [大模型实测截图、验证数据与复现步骤](./docs/showcase/README.md)。
 
 ## 核心亮点
 
@@ -208,11 +212,11 @@ const handleLoad = (manager: SceneManager) => {
 
 ### 实测规模与已知边界
 
-以下数据来自脱敏后的真实生产模型，均在 **headless Chrome + 软件渲染（SwiftShader）** 环境下测得，属于保守下限（真实 GPU 环境表现更快）：
+本次公开医院模型实测见上方。以下为原文档保留的**历史性能记录**，未在本次重新复测，不作为当前性能承诺：
 
 - **历史参考模型规模（本次未重新实测）**：140 个钢结构源文件合并为单个 **2.9 GB** NBIM v11 文件（231,353 个构件节点、52,506,466 唯一三角面、737,330 个实例、968,683 个渲染实例、186,284,229 个渲染三角面）。
-- **运行表现**：首屏可交互耗时 **3.0 – 4.5 s**；全景环绕 JS 堆稳定在 **2.0 – 3.1 GB**；软件渲染下全景约 26 fps、近景约 54 fps；全屏框选 33,588 个构件约 **70 ms**；交互拖动时像素比自适应 `0.8 -> 1.0`。
-- **NBIM v11 压缩比**：305 个文件（总计 15.28 GB）批量转换后为 **0.303 GB**（整体 **50.5x**，单个模型区间为 49.4x 至 78.3x）。
+- **历史运行表现（未复测）**：首屏可交互耗时 **3.0 – 4.5 s**；全景环绕 JS 堆稳定在 **2.0 – 3.1 GB**；软件渲染下全景约 26 fps、近景约 54 fps；全屏框选 33,588 个构件约 **70 ms**；交互拖动时像素比自适应 `0.8 -> 1.0`。
+- **历史 NBIM v11 压缩比（未复测）**：305 个文件（总计 15.28 GB）批量转换后为 **0.303 GB**（整体 **50.5x**，单个模型区间为 49.4x 至 78.3x）。
 - **已知边界**：
   - **仅支持 NBIM v11**：旧版 NBIM（v8/v9）文件会被明确拒绝并提示升级为 v11 单文件。
   - **超大规模按需驻留**：2.9 GB / 1,271 块的模型在 4 GB JS 堆下约常驻 400 块；超出预算的远景分块以 ghost 线框代理显示。

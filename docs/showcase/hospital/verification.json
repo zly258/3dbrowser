@@ -1,0 +1,278 @@
+{
+  "source": "West Riverside Hospital, Wawan Solihin, OpenIFC Model Repository, University of Auckland, CC BY 3.0",
+  "source_model_card": "https://huggingface.co/datasets/ifc-bench/ifc-bench/blob/main/projects/west_riverside_hospital/model_card.md",
+  "source_files": [
+    {
+      "file": "arc_ifc4.ifc",
+      "bytes": 80937122,
+      "sha256": "230afa4d72a59c9ce18cdd9a7bc7c5c3e409a46078de6e14b19741b4cf92cf09",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/arc_ifc4.ifc"
+    },
+    {
+      "file": "elec_ifc4.ifc",
+      "bytes": 4435308,
+      "sha256": "8e404c4e4c9085338383a89ae57a3a31ebe96ee406214392a1bf69a6775dcecc",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/elec_ifc4.ifc"
+    },
+    {
+      "file": "fire_ifc4.ifc",
+      "bytes": 905021,
+      "sha256": "f04e6fb62ad10cd78177d1d390758e912e3ad65881a184cca8ea1da07c59ae23",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/fire_ifc4.ifc"
+    },
+    {
+      "file": "mech_ifc4.ifc",
+      "bytes": 73047260,
+      "sha256": "04a29bc312fe0b026634ad86390e8b72c1d1c1765255351f787503d3d8ce1c13",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/mech_ifc4.ifc"
+    },
+    {
+      "file": "plumb_ifc4.ifc",
+      "bytes": 23762808,
+      "sha256": "bb53f0eb8f7295e91e0fb6ec6b79a30022a2e0e248714aab6bb1a8930c4793dd",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/plumb_ifc4.ifc"
+    },
+    {
+      "file": "sprinkle_ifc4.ifc",
+      "bytes": 33990094,
+      "sha256": "0e30c25a77ebcd75b2fc3a6cb87dc3891bd476f60a269e36eb5e0149bcc06ea7",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/sprinkle_ifc4.ifc"
+    },
+    {
+      "file": "str_ifc4.ifc",
+      "bytes": 6484576,
+      "sha256": "7eed88eb21dafdc5a5950d9b1ee18df3fd00fcd376a14fd1bae80658e371975e",
+      "url": "https://huggingface.co/datasets/ifc-bench/ifc-bench/resolve/main/projects/west_riverside_hospital/str_ifc4.ifc"
+    }
+  ],
+  "raw_ifc_readback": [
+    {
+      "discipline": "arc",
+      "meshProducts": 14409,
+      "placements": 31029,
+      "uniqueGeometry": 14505,
+      "triangles": 4917251,
+      "uniqueTris": 790979,
+      "elapsed_s": 23.293260502000003
+    },
+    {
+      "discipline": "str",
+      "meshProducts": 2827,
+      "placements": 2925,
+      "uniqueGeometry": 2735,
+      "triangles": 207749,
+      "uniqueTris": 169581,
+      "elapsed_s": 0.5094341620000014
+    },
+    {
+      "discipline": "mech",
+      "meshProducts": 19670,
+      "placements": 23690,
+      "uniqueGeometry": 10020,
+      "triangles": 2921047,
+      "uniqueTris": 681109,
+      "elapsed_s": 8.864593904000001
+    },
+    {
+      "discipline": "plumb",
+      "meshProducts": 9121,
+      "placements": 12541,
+      "uniqueGeometry": 4454,
+      "triangles": 4525772,
+      "uniqueTris": 241416,
+      "elapsed_s": 19.404508647000004
+    },
+    {
+      "discipline": "elec",
+      "meshProducts": 2798,
+      "placements": 5313,
+      "uniqueGeometry": 270,
+      "triangles": 148966,
+      "uniqueTris": 13400,
+      "elapsed_s": 0.39034604399999806
+    },
+    {
+      "discipline": "fire",
+      "meshProducts": 867,
+      "placements": 1021,
+      "uniqueGeometry": 55,
+      "triangles": 398698,
+      "uniqueTris": 4258,
+      "elapsed_s": 0.664742886
+    },
+    {
+      "discipline": "sprinkle",
+      "meshProducts": 13490,
+      "placements": 21064,
+      "uniqueGeometry": 6780,
+      "triangles": 2215349,
+      "uniqueTris": 356624,
+      "elapsed_s": 7.282458852999996
+    }
+  ],
+  "nbim_conversion": [
+    {
+      "discipline": "arc",
+      "products": 14409,
+      "placements": 31029,
+      "uniqueGeometry": 14505,
+      "chunks": 226,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -0.5126622075097969,
+          "z": 164.60064786384464
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 156.216102594133,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "str",
+      "products": 2827,
+      "placements": 2925,
+      "uniqueGeometry": 2735,
+      "chunks": 425,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -0.5126622075097969,
+          "z": 158.50920000000002
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "mech",
+      "products": 19670,
+      "placements": 23690,
+      "uniqueGeometry": 10020,
+      "chunks": 547,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -0.5126622075097969,
+          "z": 158.50920000000002
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "plumb",
+      "products": 9121,
+      "placements": 12541,
+      "uniqueGeometry": 4454,
+      "chunks": 600,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -55.18374877704197,
+          "z": 38.688121500667506
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "elec",
+      "products": 2798,
+      "placements": 5313,
+      "uniqueGeometry": 270,
+      "chunks": 741,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -55.18374877704197,
+          "z": 25.202390342839937
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "fire",
+      "products": 867,
+      "placements": 1021,
+      "uniqueGeometry": 55,
+      "chunks": 864,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -55.18374877704197,
+          "z": 25.202390342839937
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "discipline": "sprinkle",
+      "products": 13490,
+      "placements": 21064,
+      "uniqueGeometry": 6780,
+      "chunks": 1018,
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -57.41308166205965,
+          "z": 25.202390342839937
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    },
+    {
+      "bytes": 42123272,
+      "products": 63182,
+      "placements": 97583,
+      "faces": 15334832,
+      "uniqueGeometries": 38819,
+      "chunks": 1018,
+      "propertyStats": {
+        "components": 63182,
+        "rows": 315910,
+        "names": 5,
+        "strings": 300500,
+        "bytes": 6270897
+      },
+      "bounds": {
+        "min": {
+          "x": -12.566998920336589,
+          "y": -57.41308166205965,
+          "z": 25.202390342839937
+        },
+        "max": {
+          "x": 94.13735463999757,
+          "y": 163.38156673628535,
+          "z": 203.76879999467332
+        }
+      }
+    }
+  ],
+  "raw_browser_result": "Browser tab crashed at reading 46% when opening all seven original IFCs. No full-load result.",
+  "test_environment": "Linux, Node 24, Chromium 158 headless, SwiftShader CPU WebGL, 1600x900 DPR1",
+  "nbim_sha256": "6ddc675c8dc75dd3d85aaedadc7ee786969ceb48d03feb5e8a2b505753750260"
+}

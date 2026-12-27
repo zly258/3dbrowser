@@ -1,0 +1,17 @@
+{
+  "source": "West Riverside Hospital IFC4 seven disciplines, NBIM11 derived once from source geometry",
+  "observations": [
+    {
+      "elapsed_s": 1.792,
+      "visible_text": "3D Browser\nFile\nFit\nPick\nTools\nSearch\nSetting\nAbout\nStructures\n正在初始化分块...\n56%\nLoading resources...\nReloading now will interrupt this operation\nProperties\nNo selection\n正在初始化分块...\n56%\nChunks: 0/220\nLMB: Rotate\n|\nMMB: Pan\n|\nScroll: Zoom\n97.6K\n15.33M\n138.9 MB\nCH 0/440\nDPR 1\n中文\n3D BROWSER"
+    },
+    {
+      "elapsed_s": 4.311,
+      "visible_text": "3D Browser\nFile\nFit\nPick\nTools\nSearch\nSetting\nAbout\nStructures\nWest Riverside Hospital\nProperties\nNo selection\nOperation Successful\nChunks: 1/1018\nLMB: Rotate\n|\nMMB: Pan\n|\nScroll: Zoom\n97.6K\n15.33M\n138.9 MB\nCH 0/1018\nDPR 1\n中文\n3D BROWSER"
+    },
+    {
+      "elapsed_s": 6.238,
+      "visible_text": "3D Browser\nFile\nFit\nPick\nTools\nSearch\nSetting\nAbout\nStructures\nWest Riverside Hospital\nProperties\nNo selection\nOperation Successful\nChunks: 40/1018\nLMB: Rotate\n|\nMMB: Pan\n|\nScroll: Zoom\n97.6K\n15.33M\n138.9 MB\nCH 25/1018\nDPR 1\n中文\n3D BROWSER"
+    }
+  ]
+}
