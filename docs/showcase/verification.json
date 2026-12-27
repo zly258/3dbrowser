@@ -1,0 +1,17 @@
+{
+ "source_commit_before_fix":"0d78c129e30a450eb6c9c73029791bb8773de5d9",
+ "browser":"Chromium 158.0.8127.0 / SwiftShader software WebGL / 1600x900 DPR1",
+ "test_step_source":"https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex",
+ "step_bytes":521779,
+ "viewer_component_count":111,
+ "viewer_triangle_display":"9.5K",
+ "viewer_memory_estimate_display":"0.3 MB",
+ "loaded_chunks":"1/1",
+ "picked_part_name":"圆管_D48_L280",
+ "picked_position":[20.0,50.0,-155.5],
+ "picked_dimensions":[280.0,47.65,48.0],
+ "picked_vertices":212,
+ "picked_triangles":208,
+ "clipping_fix":{"axis":"X","range_percent":[0,58],"changed_model_viewport_pixels_over_15_rgb":68974,"comparison_region_pixels":487090,"before_fix_at_60_percent_geometry_did_not_visibly_cut":true,"typecheck":"passed"},
+ "note":"Renderer memory display is the viewer's estimate, not total process memory or certified measurement. STEP reconstruction is a public synthetic test model, not a real plant."
+}

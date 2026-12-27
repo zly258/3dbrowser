@@ -4562,7 +4562,11 @@ export class SceneManager {
         clipHelperVisible: boolean;
         clipHelperOpacity: number;
     }) {
+        // Helpers return cloned planes. Keep WebGLRenderer bound to the current
+        // array when clipping is enabled; otherwise drag updates affect stale planes.
+        const clippingEnabled = this.renderer.clippingPlanes.length > 0;
         this.clippingPlanes = state.clippingPlanes;
+        if (clippingEnabled) this.renderer.clippingPlanes = this.clippingPlanes;
         this.clipPlaneHelpers = state.clipPlaneHelpers;
         this.clipHelperVisible = state.clipHelperVisible;
         this.clipHelperOpacity = state.clipHelperOpacity;

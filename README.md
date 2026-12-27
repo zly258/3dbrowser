@@ -14,14 +14,38 @@
 
 It reads and exports a custom single-file container (**NBIM v11**, `.nbim`) that packs quantized geometry, an indexed property database, and the scene structure tree into one file, streaming chunks by priority so the first interactive frame appears before all chunks finish loading.
 
+<p align="center"><a href="./docs/images/social-preview-en.png"><img src="./docs/images/social-preview-en.png" width="820" alt="Actual 3DBrowser STEP selection and clipping"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/3dbrowser/">Try the live viewer</a> · <a href="./docs/showcase/">Download test model and verification</a> · <a href="./src/index.ts">React component API</a></b></p>
+
+## Actual engineering-model inspection
+
+The viewer loaded a public 111-solid [Mesh2STEP engineering test assembly](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex) (STEP) in a WebGL browser. The selected pipe instance shows its name, mesh geometry, position, dimensions, vertices and triangles, area and volume estimates.
+
+<p align="center"><a href="./docs/showcase/selection-en.png"><img src="./docs/showcase/selection-en.png" width="760" alt="Actual STEP pipe-rack instance selection and property inspection"></a></p>
+
+**Sectioning:** an actual X-axis range adjustment visibly clips the pipe and frame. Testing also found and corrected a stale clipping-plane reference in the renderer.
+
+<p align="center"><a href="./docs/showcase/clipping-en.png"><img src="./docs/showcase/clipping-en.png" width="760" alt="Actual X-axis clipping of a STEP rack"></a></p>
+
+## Larger assembly test
+
+The visible 3×3 fixture below contains **999 components / 131,508 triangles**, with all chunks loaded. It is a synthetic repeated assembly, not a production plant.
+
+<p align="center"><a href="./docs/showcase/array-999-en.png"><img src="./docs/showcase/array-999-en.png" width="760" alt="Actual 999 component synthetic assembly in the viewer"></a></p>
+
+The same 111-solid rack was coarsely tessellated and repeated 100 times in a synthetic 10×10 GLB fixture: **11,100 instances, 1,461,200 triangles**. The viewer reported 4/8 loaded chunks at 9.026 s and later displayed 8/8 chunks. This is a reproducible software-WebGL stress fixture, not a real plant or a GPU frame-rate benchmark.
+
+[Download the 11,100-instance test GLB](./docs/showcase/rack-array-coarse.zip) · [Actual large-scene screenshot and raw test results](./docs/showcase/README.md).
+
 ## Highlights
 
 | Highlight | Why it matters |
 | --- | --- |
-| Octree chunk streaming with `BatchedMesh` | Groups 231,000+ components into a few hundred draw calls and opens a 2.9 GB NBIM v11 model in seconds while keeping the JS heap under ~3 GB. |
+| Octree chunk streaming with `BatchedMesh` | Groups geometry into spatial chunks and batched draw calls; memory-budget-aware loading prioritizes the visible scene. See the historical benchmark and current reproducible fixture below. |
 | Budget-aware memory residency | Computes `maxLoadedChunks`, `maxCachedChunks`, and `maxConcurrentChunkLoads` from heap limits and manifest memory stats, recycling distant chunks as the camera moves. |
 | Multi-format BIM, CAD, and 3D support | Loads IFC (`web-ifc`), STEP/IGES (`occt-import-js`), GLB/GLTF, FBX, OBJ, STL, PLY, 3DS, DAE, and native NBIM v11, with CPU-only offline conversion into NBIM v11. |
-| High-scale inspection and picking | Resolves exact instances on click via `batchId` maps, culls box selection by chunk bounds (~70 ms for 33,588 components), and loads properties lazily when counts exceed 20,000 documents. |
+| High-scale inspection and picking | Resolves exact instances on click via `batchId` maps, culls box selection by chunk bounds, and loads properties lazily when counts exceed 20,000 documents. |
 | Embeddable React component and MD3 UI | Exposes `<ThreeViewer />` and `SceneManager` with light/dark themes, runtime English/Chinese switching, measurement, sectioning, clash detection, explode view, viewpoints, and screenshots. |
 
 ## Architecture
@@ -186,7 +210,7 @@ Additional `SceneManager` methods include `removeModel`, `clear`, `exportNbim`, 
 
 Measurements below were recorded on anonymized production models in **headless Chrome with software (SwiftShader) rendering** as a conservative baseline (GPU-accelerated browsers perform faster):
 
-- **Reference model**: 140 source steel-structure files merged into one **2.9 GB** NBIM v11 file (231,353 component nodes, 52,506,466 unique triangles, 737,330 instances, 968,683 rendered instances, 186,284,229 rendered triangles).
+- **Previously documented reference model (not rerun in this showcase)**: 140 source steel-structure files merged into one **2.9 GB** NBIM v11 file (231,353 component nodes, 52,506,466 unique triangles, 737,330 instances, 968,683 rendered instances, 186,284,229 rendered triangles).
 - **Runtime**: First interactive frame in **3.0 – 4.5 s**; orbiting JS heap steady at **2.0 – 3.1 GB**; ~26 fps overview and ~54 fps close-up under SwiftShader; full-screen box selection of 33,588 components in **~70 ms**; adaptive device pixel ratio `0.8 -> 1.0` during/after dragging.
 - **NBIM v11 compression**: Across a 305-file batch (15.28 GB), output shrank to **0.303 GB** (**50.5x** overall; individual models ranged from 49.4x to 78.3x).
 - **Known limits**:

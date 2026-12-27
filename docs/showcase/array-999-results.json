@@ -1,0 +1,8 @@
+{
+  "file_bytes": 720860,
+  "mesh_instances": 999,
+  "expected_triangles": 131508,
+  "observed_status": "3D Browser\nFile\nFit\nPick\nTools\nSearch\nSetting\nAbout\nStructures\nrack-array-3x3-upright.glb\nAll model chunks loaded\nProperties\nNo selection\nOperation Successful\nLMB: Rotate\n|\nMMB: Pan\n|\nScroll: Zoom\n999\n131.5K\n4.5 MB\nCH 1/1\nDPR 1\n\u4e2d\u6587\n3D BROWSER",
+  "observation_elapsed_ms": 3805,
+  "scope": "Synthetic 9-copy rack from publicly shared STEP; actual browser status, includes loading and UI polling"
+}

@@ -14,14 +14,38 @@
 
 项目读写自定义单文件容器 **NBIM v11**（`.nbim`），将量化几何、分块属性库与场景结构树封装在单一文件中，并按视口优先级流式加载，在全部分块到达之前即可快速呈现可交互首帧。
 
+<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="3DBrowser 实际 STEP 模型选择及剖切"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/3dbrowser/">立即在线体验</a> · <a href="./docs/showcase/">测试模型与实测报告</a> · <a href="./src/index.ts">React 组件接口</a></b></p>
+
+## 真实工程模型查看
+
+使用公开的 [Mesh2STEP 工程测试装配体](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex)，在浏览器实际载入 111 实体 STEP 管廊。单击选中一个独立管段，属性面板显示名称、几何、位置、尺寸、顶点及三角面、面积和体积估计。
+
+<p align="center"><a href="./docs/showcase/selection-zh.png"><img src="./docs/showcase/selection-zh.png" width="760" alt="真实 STEP 管廊实例选择及属性查询"></a></p>
+
+**剖切：** 实际调整 X 轴剖切范围，显示管段和框架的切开效果；本次实测还修复了渲染器裁剪平面旧引用问题。
+
+<p align="center"><a href="./docs/showcase/clipping-zh.png"><img src="./docs/showcase/clipping-zh.png" width="760" alt="真实 STEP 管廊 X 轴剖切效果"></a></p>
+
+## 大规模装配体验证
+
+以下 3×3 阵列共 **999 个组件、131,508 个三角面**，实际浏览器显示所有分块加载完成。该模型为合成测试阵列，并非真实工程厂区。
+
+<p align="center"><a href="./docs/showcase/array-999-zh.png"><img src="./docs/showcase/array-999-zh.png" width="760" alt="999 个组件的合成装配体实际浏览效果"></a></p>
+
+以同一公开 STEP 模型粗细分并重复 100 次，形成明确标注为合成测试的 10×10 GLB 阵列，包含 **11,100 个组件实例、1,461,200 个三角面**。软件 WebGL 环境实测 9.026 秒时显示 4/8 分块，随后实际截图确认 8/8 分块加载完成。不是实际工厂模型，也不代表显卡帧率或精确完整加载时间。
+
+[下载 11,100 实例 GLB 压力样例](./docs/showcase/rack-array-coarse.zip) · [大模型实测截图、验证数据与复现步骤](./docs/showcase/README.md)。
+
 ## 核心亮点
 
 | 亮点 | 实际价值 |
 | --- | --- |
-| 八叉树分块流式加载与 `BatchedMesh` | 将 23 万以上构件合并为数百次 draw call，2.9 GB NBIM v11 单文件数秒可交互，JS 堆稳定在约 3 GB 以内。 |
+| 八叉树分块流式加载与 `BatchedMesh` | 按空间分块、合批绘制，并按内存限制优先加载可见场景；见后文历史基准及本次可复现样例。 |
 | 预算驱动的内存驻留策略 | 依据 JS 堆上限与 manifest 内存统计动态推导 `maxLoadedChunks` / `maxCachedChunks` / `maxConcurrentChunkLoads`，相机移动时自动回收远景分块。 |
 | 多格式 BIM / CAD / 3D 解析与离线转换 | 支持 IFC（`web-ifc`）、STEP/IGES（`occt-import-js`）、GLB/GLTF、FBX、OBJ、STL、PLY、3DS、DAE 与 NBIM v11，并支持纯 CPU 离线合并导出为 NBIM v11。 |
-| 十万级构件交互与按需属性检索 | 基于 `batchId` 映射实现实例级单击高亮，按分块包围盒剔除实现全屏框选（33,588 个构件约 70 ms），属性文档超 2 万条时按需解析与懒建索引。 |
+| 十万级构件交互与按需属性检索 | 基于 `batchId` 映射实现实例级单击高亮，按分块包围盒剔除实现全屏框选，属性文档超 2 万条时按需解析与懒建索引。 |
 | 可嵌入 React 组件与 MD3 界面体系 | 提供 `<ThreeViewer />` 与 `SceneManager`，内置明暗主题、中英文运行时切换、测量、剖切、碰撞检测、爆炸视图、视点与截图工具。 |
 
 ## 架构概览
@@ -186,7 +210,7 @@ const handleLoad = (manager: SceneManager) => {
 
 以下数据来自脱敏后的真实生产模型，均在 **headless Chrome + 软件渲染（SwiftShader）** 环境下测得，属于保守下限（真实 GPU 环境表现更快）：
 
-- **参考模型规模**：140 个钢结构源文件合并为单个 **2.9 GB** NBIM v11 文件（231,353 个构件节点、52,506,466 唯一三角面、737,330 个实例、968,683 个渲染实例、186,284,229 个渲染三角面）。
+- **历史参考模型规模（本次未重新实测）**：140 个钢结构源文件合并为单个 **2.9 GB** NBIM v11 文件（231,353 个构件节点、52,506,466 唯一三角面、737,330 个实例、968,683 个渲染实例、186,284,229 个渲染三角面）。
 - **运行表现**：首屏可交互耗时 **3.0 – 4.5 s**；全景环绕 JS 堆稳定在 **2.0 – 3.1 GB**；软件渲染下全景约 26 fps、近景约 54 fps；全屏框选 33,588 个构件约 **70 ms**；交互拖动时像素比自适应 `0.8 -> 1.0`。
 - **NBIM v11 压缩比**：305 个文件（总计 15.28 GB）批量转换后为 **0.303 GB**（整体 **50.5x**，单个模型区间为 49.4x 至 78.3x）。
 - **已知边界**：
