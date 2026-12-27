@@ -330,5 +330,43 @@
       }
     ]
   },
-  "chinese_screenshot_observation": "CH 246/1018 in actual Chinese screenshot after zoom, source disciplines show detached components; no cross-discipline registration verification."
+  "chinese_screenshot_observation": "CH 246/1018 in actual Chinese screenshot after zoom, source disciplines show detached components; no cross-discipline registration verification.",
+  "architecture_only": {
+    "bytes": 17181503,
+    "products": 14409,
+    "placements": 31029,
+    "faces": 4917251,
+    "uniqueGeometries": 14505,
+    "chunks": 226,
+    "propertyStats": {
+      "components": 14409,
+      "rows": 72045,
+      "names": 5,
+      "strings": 57783,
+      "bytes": 1276061
+    },
+    "bounds": {
+      "min": {
+        "x": -12.566998920336589,
+        "y": -0.5126622075097969,
+        "z": 164.60064786384464
+      },
+      "max": {
+        "x": 94.13735463999757,
+        "y": 156.216102594133,
+        "z": 203.76879999467332
+      }
+    },
+    "screenshot_residency": "226/226 observed in actual screenshot",
+    "screenshot": "hospital-architecture-en.png",
+    "homepage_crop": "hospital-building-crop.png (760 x 570 source pixels; no enlargement or geometry modification)"
+  },
+  "build_validation": {
+    "typecheck": "pass",
+    "lint": "0 errors (71 pre-existing warnings)",
+    "nbim_self_test": "pass",
+    "ui_audit": "0 errors, 0 warnings",
+    "class_coverage": "365 used, 0 undefined",
+    "pages_build": "pass"
+  }
 }

@@ -14,8 +14,6 @@
 
 项目读写自定义单文件容器 **NBIM v11**（`.nbim`），将量化几何、分块属性库与场景结构树封装在单一文件中，并按视口优先级流式加载，在全部分块到达之前即可快速呈现可交互首帧。
 
-<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="3DBrowser 真实医院 BIM 模型流式显示"></a></p>
-
 <p align="center"><b><a href="https://zly258.github.io/3dbrowser/">立即在线体验</a> · <a href="./docs/showcase/hospital/README.md">真实工程测试与复现</a> · <a href="./src/index.ts">React 组件接口</a></b></p>
 
 ## 真实大型 BIM 工程：West Riverside Hospital
@@ -26,21 +24,15 @@
 |---:|---:|---:|---:|
 | 63,182 | 97,583 | 15,334,832 | 1,018 |
 
-<p align="center"><a href="./docs/showcase/hospital-detail-zh.png"><img src="./docs/showcase/hospital-detail-zh.png" width="760" alt="真实医院 BIM 模型流式显示及状态栏"></a></p>
+<p align="center"><a href="./docs/showcase/hospital-architecture-en.png"><img src="./docs/showcase/hospital-building-crop.png" width="760" alt="真实医院建筑专业模型：226 个 NBIM 分块全部显示"></a></p>
+
+*建筑专业单独加载后的实际视口截图，仅裁切主建筑，未修改模型；31,029 个几何实例、4,917,251 个三角面，226/226 分块全部驻留。下方数据为七专业完整测试。*
 
 223.56 MB 原始 IFC 转为 42.12 MB NBIM v11；复用源几何、保留真实放置实例和基本属性 ID。七份 IFC 直接同时导入在测试浏览器中崩溃，NBIM 流式导入成功，后续观测 504/1,018 分块驻留。软件 WebGL 上 6.238 秒观测到 25 块驻留，不等同全量加载时间，也不代表 GPU 帧率。97,583 是几何放置数，不是独立产品数。
 
 [公开原模型、许可、转换脚本和完整实测数据](./docs/showcase/hospital/README.md)。来源：Wawan Solihin，University of Auckland OpenIFC Model Repository，CC BY 3.0。
 
-## 实例选取与剖切回归
-
-使用公开的 [Mesh2STEP 工程测试装配体](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex)，在浏览器实际载入 111 实体的合成 STEP 管廊测试件（非实际厂区）。单击选中一个独立管段，属性面板显示名称、几何、位置、尺寸、顶点及三角面、面积和体积估计。
-
-<p align="center"><a href="./docs/showcase/selection-zh.png"><img src="./docs/showcase/selection-zh.png" width="760" alt="真实 STEP 管廊实例选择及属性查询"></a></p>
-
-**剖切：** 实际调整 X 轴剖切范围，显示管段和框架的切开效果；本次实测还修复了渲染器裁剪平面旧引用问题。
-
-<p align="center"><a href="./docs/showcase/clipping-zh.png"><img src="./docs/showcase/clipping-zh.png" width="760" alt="真实 STEP 管廊 X 轴剖切效果"></a></p>
+[实例选取与剖切测试（含原始截图与复现）](./docs/showcase/README.md)
 
 ## 核心亮点
 
@@ -56,33 +48,21 @@
 
 代码库将 React 界面编排、Three.js 场景与分块流式引擎、二进制容器与格式解码划分为三个清晰层次：
 
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│                   React UI & Viewer State (src/ThreeViewer.tsx)            │
-│  ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────┐  │
-│  │  Components & Theme  │  │     Viewer Hooks     │  │  Selection &     │  │
-│  │  Toolbar, ToolsDock, │  │  File loading, stats │  │  Lazy Property   │  │
-│  │  SceneTree, Panels   │  │  viewpoints, search  │  │  Index (viewer/) │  │
-│  └──────────────────────┘  └──────────────────────┘  └──────────────────┘  │
-└─────────────────────────────────────┬──────────────────────────────────────┘
-                                      │ API calls / callbacks
-                                      ▼
-┌────────────────────────────────────────────────────────────────────────────┐
-│              Scene & Chunk Streaming Engine (src/utils/scene-manager/)     │
-│  ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────┐  │
-│  │  SceneManager Core   │  │  Chunk Scheduling &  │  │  Tools & Picking │  │
-│  │  On-demand render,   │─▶│  BatchedMesh Pool    │  │  batchId pick,   │  │
-│  │  camera, visibility  │  │  + chunkWorker.ts    │  │  boxSelect, clip │  │
-│  └──────────────────────┘  └──────────────────────┘  └──────────────────┘  │
-└──────────────────┬──────────────────────────────────────┬──────────────────┘
-                   │ NBIM v11 I/O                         │ Format loaders
-                   ▼                                      ▼
-┌─────────────────────────────────────┐  ┌───────────────────────────────────┐
-│   NBIM v11 Core (scene-core/)       │  │   Format Loaders (src/loader/)    │
-│   nbimIO.ts  · nbimChunk.ts         │  │   ifcLoader.ts   (web-ifc)        │
-│   nbip.ts    · codec.ts             │  │   occtLoader.ts  (occt-import-js) │
-│   [Header|Chunks|NBIP|Manifest]     │  │   Three loaders + public/libs/    │
-└─────────────────────────────────────┘  └───────────────────────────────────┘
+```mermaid
+flowchart TB
+    Input["IFC / STEP / GLB / NBIM"]
+    Load["格式解析与 NBIM 读写"]
+    Scene["SceneManager 场景管理"]
+    Chunks["八叉树与分块线程"]
+    Props["NBIP 按需属性"]
+    UI["React 查看器与工具"]
+    Input --> Load
+    Load --> Scene
+    Scene --> Chunks
+    Scene --> Props
+    Chunks --> UI
+    Props --> UI
+    UI --> Scene
 ```
 
 ### NBIM v11 单文件容器结构

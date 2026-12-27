@@ -23,7 +23,7 @@ The converter streams each source IFC with WebIFC 0.0.74, preserves source place
 - Loading the derived NBIM v11 file succeeded, with 97.6K placements, 15.33M source triangles and 138.9 MB viewer geometry estimate. Observed 25/1,018 resident chunks at 6.238 seconds, and later 451/1,018 and 504/1,018 resident chunks. A subsequent [Chinese session screenshot](../hospital-detail-zh.png) shows 246/1,018 resident chunks. The [actual screenshot](../hospital-en.png) shows 88/1,018 resident chunks and visible hospital architecture. This is view-dependent streaming, not a full-load time or FPS claim; the 138.9 MB estimate is not total browser process memory.
 - Tested Linux x64, Node 24, Chromium 158 software WebGL (SwiftShader), source commit 40998ce111d712e5e92d544a67860673b310c202. Large-scene screenshots can be slow on this software renderer. No hardware GPU speed claim.
 
-中文：七份原始 IFC 同时打开在云端浏览器崩溃，经过实例保留与空间分块编码为 NBIM v11 后成功显示。真实源文件实际解析 63,182 个带几何的产品、97,583 个原始几何放置实例、1,533 万三角面。不是复制阵列，也不把 IFC 的全部 STEP 记录数当作模型构件数。NBIM 文件只索引了源文件、Express ID、GlobalId、IFC 类别、名称五项属性，未声称完整工程属性集或坐标配准验收。已使用项目自身解码器回读全部 1,018 分块，实例数、产品 ID 数、面数均与写入一致；中文实拍中部分专业几何与建筑分离，未擅自移动或对齐原始数据，不作为工程协调模型。
+中文：七份原始 IFC 同时打开在云端浏览器崩溃，经过实例保留与空间分块编码为 NBIM v11 后成功显示。真实源文件实际解析 63,182 个带几何的产品、97,583 个原始几何放置实例、1,533 万三角面。不是复制阵列，也不把 IFC 的全部 STEP 记录数当作模型构件数。NBIM 文件只索引了源文件、Express ID、GlobalId、IFC 类别、名称五项属性，未声称完整工程属性集或坐标配准验收。已使用项目自身解码器回读全部 1,018 分块，实例数、产品 ID 数、面数均与写入一致；中文实拍中部分专业几何与建筑分离，未擅自移动或对齐原始数据，不作为工程协调模型。首页仅展示建筑专业单独载入后的真实画面，14,409 产品、31,029 原始实例、4,917,251 三角面，截图确认 CH 226/226；裁切主建筑以避免周边无关场景干扰，未修改几何。
 
 ## Reproduction / 复现
 
@@ -31,10 +31,9 @@ Download the seven original IFC4 files listed with SHA-256 in [verification.json
 
 ```bash
 npm ci
-cp docs/showcase/hospital/convert-hospital.ts scripts/convert-hospital.ts
-node -e "require('esbuild').buildSync({entryPoints:['scripts/convert-hospital.ts'],bundle:true,format:'esm',platform:'node',target:'node22',external:['web-ifc','brotli-dec-wasm','brotli-dec-wasm/*'],outfile:'node_modules/.cache/hospital-real.mjs'})"
+node -e "require('esbuild').buildSync({entryPoints:['docs/showcase/hospital/convert-hospital.ts'],bundle:true,format:'esm',platform:'node',target:'node22',external:['web-ifc','brotli-dec-wasm','brotli-dec-wasm/*'],outfile:'node_modules/.cache/hospital-real.mjs'})"
 node node_modules/.cache/hospital-real.mjs /path/to/ifc-folder /path/to/hospital.nbim
 npm run dev
 ```
 
-Open the generated `hospital.nbim` in the application. [Raw browser observations](raw-browser-observations.json) · [NBIM browser observations](nbim-browser-observations.json). Source files are not bundled in the repository; download them under the original license.
+Open the generated `hospital.nbim` in the application. To reproduce the focused architecture-only figure, run the same converter with `arc` as an optional final argument: `node node_modules/.cache/hospital-real.mjs /path/to/ifc-folder /path/to/architecture.nbim arc`. This preserves 14,409 products, 31,029 original placements and 4,917,251 triangles; the actual application screenshot shows CH 226/226. The homepage figure is an unscaled crop of that original screenshot around the principal hospital building, not a modified model. [Full original view](../hospital-architecture-en.png). Other seven-discipline tests remain separate. [Raw browser observations](raw-browser-observations.json) · [NBIM browser observations](nbim-browser-observations.json). Source files are not bundled in the repository; download them under the original license.

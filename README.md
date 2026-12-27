@@ -14,8 +14,6 @@
 
 It reads and exports a custom single-file container (**NBIM v11**, `.nbim`) that packs quantized geometry, an indexed property database, and the scene structure tree into one file, streaming chunks by priority so the first interactive frame appears before all chunks finish loading.
 
-<p align="center"><a href="./docs/images/social-preview-en.png"><img src="./docs/images/social-preview-en.png" width="820" alt="Actual hospital BIM streaming"></a></p>
-
 <p align="center"><b><a href="https://zly258.github.io/3dbrowser/">Try the live viewer</a> · <a href="./docs/showcase/hospital/README.md">Real project test and reproduction</a> · <a href="./src/index.ts">React component API</a></b></p>
 
 ## Real large-scale BIM case: West Riverside Hospital
@@ -26,21 +24,15 @@ Seven public IFC4 disciplines: architecture, structure, mechanical, plumbing, el
 |---:|---:|---:|---:|
 | 63,182 | 97,583 | 15,334,832 | 1,018 |
 
-<p align="center"><a href="./docs/showcase/hospital-en.png"><img src="./docs/showcase/hospital-en.png" width="760" alt="Actual streamed hospital BIM model and status bar"></a></p>
+<p align="center"><a href="./docs/showcase/hospital-architecture-en.png"><img src="./docs/showcase/hospital-building-crop.png" width="760" alt="Actual hospital architectural model, all 226 NBIM chunks loaded"></a></p>
+
+*Actual architecture-only viewport, cropped around the main building without altering geometry: 31,029 original placements, 4,917,251 triangles, and 226/226 resident chunks. The table and figures describe the separate seven-discipline test.*
 
 223.56 MB of original IFC files converted into a 42.12 MB NBIM v11 file, retaining original placements, geometry reuse and basic indexed IDs. Opening all seven IFCs directly crashed the test browser; the NBIM streaming import succeeded, later reaching 504/1,018 resident chunks. At 6.238 s, 25 chunks were observed resident under software WebGL; this is not a full-load time or a GPU frame-rate claim. 97,583 counts geometry placements, not distinct IFC products.
 
 [Public source models, license, converter and raw verification data](./docs/showcase/hospital/README.md). Source: Wawan Solihin, University of Auckland OpenIFC Model Repository, CC BY 3.0.
 
-## Instance selection and sectioning regression
-
-The viewer loaded a public 111-solid [Mesh2STEP engineering test assembly](https://github.com/zly258/mesh2step/tree/main/docs/showcase/complex) (synthetic STEP fixture, not a production plant) in a WebGL browser. The selected pipe instance shows its name, mesh geometry, position, dimensions, vertices and triangles, area and volume estimates.
-
-<p align="center"><a href="./docs/showcase/selection-en.png"><img src="./docs/showcase/selection-en.png" width="760" alt="Actual STEP pipe-rack instance selection and property inspection"></a></p>
-
-**Sectioning:** an actual X-axis range adjustment visibly clips the pipe and frame. Testing also found and corrected a stale clipping-plane reference in the renderer.
-
-<p align="center"><a href="./docs/showcase/clipping-en.png"><img src="./docs/showcase/clipping-en.png" width="760" alt="Actual X-axis clipping of a STEP rack"></a></p>
+[Instance picking and sectioning regression (screenshots and reproduction)](./docs/showcase/README.md)
 
 ## Highlights
 
@@ -56,33 +48,21 @@ The viewer loaded a public 111-solid [Mesh2STEP engineering test assembly](https
 
 The codebase separates React UI orchestration, Three.js scene/chunk streaming, and binary container/format decoding into three layers:
 
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│                   React UI & Viewer State (src/ThreeViewer.tsx)            │
-│  ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────┐  │
-│  │  Components & Theme  │  │     Viewer Hooks     │  │  Selection &     │  │
-│  │  Toolbar, ToolsDock, │  │  File loading, stats │  │  Lazy Property   │  │
-│  │  SceneTree, Panels   │  │  viewpoints, search  │  │  Index (viewer/) │  │
-│  └──────────────────────┘  └──────────────────────┘  └──────────────────┘  │
-└─────────────────────────────────────┬──────────────────────────────────────┘
-                                      │ API calls / callbacks
-                                      ▼
-┌────────────────────────────────────────────────────────────────────────────┐
-│              Scene & Chunk Streaming Engine (src/utils/scene-manager/)     │
-│  ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────┐  │
-│  │  SceneManager Core   │  │  Chunk Scheduling &  │  │  Tools & Picking │  │
-│  │  On-demand render,   │─▶│  BatchedMesh Pool    │  │  batchId pick,   │  │
-│  │  camera, visibility  │  │  + chunkWorker.ts    │  │  boxSelect, clip │  │
-│  └──────────────────────┘  └──────────────────────┘  └──────────────────┘  │
-└──────────────────┬──────────────────────────────────────┬──────────────────┘
-                   │ NBIM v11 I/O                         │ Format loaders
-                   ▼                                      ▼
-┌─────────────────────────────────────┐  ┌───────────────────────────────────┐
-│   NBIM v11 Core (scene-core/)       │  │   Format Loaders (src/loader/)    │
-│   nbimIO.ts  · nbimChunk.ts         │  │   ifcLoader.ts   (web-ifc)        │
-│   nbip.ts    · codec.ts             │  │   occtLoader.ts  (occt-import-js) │
-│   [Header|Chunks|NBIP|Manifest]     │  │   Three loaders + public/libs/    │
-└─────────────────────────────────────┘  └───────────────────────────────────┘
+```mermaid
+flowchart TB
+    Input["IFC / STEP / GLB / NBIM"]
+    Load["Format loaders and NBIM I/O"]
+    Scene["SceneManager"]
+    Chunks["Octree and chunk workers"]
+    Props["NBIP lazy properties"]
+    UI["React viewer and tools"]
+    Input --> Load
+    Load --> Scene
+    Scene --> Chunks
+    Scene --> Props
+    Chunks --> UI
+    Props --> UI
+    UI --> Scene
 ```
 
 ### NBIM v11 Single-File Container
